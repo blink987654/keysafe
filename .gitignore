@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+out/
+.next/
+.vite/
+target/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local wallet or recovery materials; never commit these.
+*.wallet
+*.walletdb
+wallet.dat
+*.seed
+*.xprv
+*.psbt
+*.txn
+*.backup
+*.bak
+
+# Temporary files
+tmp/
+temp/
+.cache/

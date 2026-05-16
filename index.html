@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeySafe - Offline Bitcoin Recovery Scanner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171c19'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23e3a634'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Local-first recovery assistant</p>
+        <h1>KeySafe</h1>
+        <p class="lede">Scan selected folders for old Bitcoin wallet artifacts, rank recovery leads, and export an air-gapped report. Files stay in this browser session on this machine.</p>
+      </div>
+      <div class="trust-strip" aria-label="Trust boundary">
+        <span>Offline rules engine</span>
+        <span>No cloud upload</span>
+        <span>No private-key display</span>
+      </div>
+    </header>
+
+    <section class="scan-console" aria-label="Scanner controls">
+      <div class="console-copy">
+        <h2>Scanner Console</h2>
+        <p>Choose a folder, selected files, or drop a backup directory here. KeySafe uses filename, path, metadata, and safe text-pattern checks to find recovery evidence.</p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="folderButton" type="button">Select Folder</button>
+        <label class="button-label" for="fileInput">Select Files</label>
+        <button id="demoButton" type="button">Load Demo Scan</button>
+        <button id="resetButton" type="button">Reset</button>
+        <input id="fileInput" type="file" multiple hidden>
+        <input id="folderInput" type="file" multiple webkitdirectory directory hidden>
+      </div>
+    </section>
+
+    <section class="drop-zone" id="dropZone">
+      <div>
+        <strong>Drop wallet backups, old drive exports, or document folders</strong>
+        <span>KeySafe only scans what you explicitly provide. Browser security prevents silent full-disk scans.</span>
+      </div>
+      <div class="scan-status" id="scanStatus">Ready</div>
+    </section>
+
+    <section class="metrics" id="metrics" aria-live="polite"></section>
+
+    <section class="workspace">
+      <div class="main-column">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Findings</h2>
+              <p id="findingMeta">Run a scan to build a recovery map.</p>
+            </div>
+            <div class="filters">
+              <label>
+                Category
+                <select id="categoryFilter"></select>
+              </label>
+              <label>
+                Minimum Confidence
+                <select id="confidenceFilter">
+                  <option value="0">Any</option>
+                  <option value="50">50+</option>
+                  <option value="70">70+</option>
+                  <option value="85">85+</option>
+                  <option value="95">95+</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="findings-list" id="findingsList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Recovery Report</h2>
+              <p>Export safe metadata and recommended actions. Reports intentionally omit raw secrets and file contents.</p>
+            </div>
+            <div class="actions compact">
+              <button id="copySummaryButton" type="button">Copy Summary</button>
+              <button id="jsonReportButton" type="button">Export JSON</button>
+              <button id="htmlReportButton" type="button">Export HTML</button>
+            </div>
+          </div>
+          <pre class="report-preview" id="reportPreview">No report yet.</pre>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel">
+          <h2>Recovery Runway</h2>
+          <ol class="runway" id="runway"></ol>
+        </section>
+
+        <section class="panel">
+          <h2>Trust Boundary</h2>
+          <div class="boundary">
+            <div><strong>Allowed</strong><span>Metadata inventory, wallet-type detection, redacted risk hints, report export.</span></div>
+            <div><strong>Blocked by design</strong><span>Uploading wallet files, showing seed phrases, cracking passwords, signing transactions.</span></div>
+            <div><strong>User consent</strong><span>Each scan begins with selected files or folders. Nothing is scanned silently.</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Safe Next Actions</h2>
+          <ul class="safe-actions" id="safeActions"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./src/app.js" type="module"></script>
+</body>
+</html>
